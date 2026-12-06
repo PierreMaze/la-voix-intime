@@ -8,7 +8,8 @@
   --muted: #646e68;
   --gold: #a58a56;
   --line: #dddcd0;
-  --paper: #f9f8f3
+  --paper: #f9f8f3;
+  --promo-red: #a1263d
 }
 * {
   box-sizing: border-box
@@ -1483,8 +1484,9 @@ html {
 .booking-subtitle { font-size: 18px; margin-bottom: 18px; }
 .booking-dialog p.booking-price { text-align: start; font-family: Manrope, sans-serif; font-size: 30px; line-height: 1.2; letter-spacing: -1px; margin-bottom: 0; }
 .booking-price small { display: block; font-family: 'DM Sans', sans-serif; letter-spacing: 0; color: var(--muted); margin-top: 5px; }
-/* Modale : « Prix de la séance » et le montant sur la même ligne */
-.booking-dialog .price-block { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; margin-bottom: 24px; }
+/* Modale : supplément d’enregistrement au-dessus du prix, aligné à gauche */
+.booking-dialog .price-block { display: flex; flex-direction: column; align-items: flex-start; row-gap: 4px; margin-bottom: 24px; }
+.booking-dialog .price-block > .offer-price__recording { margin: 0; font-size: 13px; text-align: left; }
 .booking-dialog .price-label { margin-bottom: 0; }
 /* Petits textes de la modale : même échelle que ceux de la page (13px, puis --desktop-small dès 1100px) */
 .booking-dialog p.booking-meta, .booking-dialog p.booking-note, .booking-price small { font-size: 13px; }
@@ -1502,6 +1504,14 @@ html {
 @media (min-width: 1100px) { .price-label { font-size: var(--desktop-body); } }
 .card-bottom .price { margin-bottom: 0; }
 .card-bottom .price-block { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.price.offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; white-space: normal; }
+.offer-price__amounts { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.offer-price__amounts del { color: var(--promo-red); font-size: .62em; font-weight: 600; letter-spacing: 0; text-decoration-color: var(--promo-red); text-decoration-thickness: 2px; }
+.offer-price__amounts strong { color: var(--ink); font: inherit; letter-spacing: inherit; }
+.offer-price--promo .offer-price__amounts strong { color: var(--promo-red); }
+.offer-price__promo { color: var(--promo-red); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
+.offer-price__promo time { white-space: nowrap; }
+.offer-price__recording { flex-basis: 100%; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0; line-height: 1.5; white-space: normal; }
 
 /* Icônes des outils (Zoom, WhatsApp, Tally) : couleurs des marques, alignées sur le texte */
 .with-icon { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; vertical-align: middle; }
@@ -1607,6 +1617,43 @@ html {
 .offer-image img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
 .programme-intro .offer-image { background: #ffffff14; }
 @media (min-width: 600px) { .offer-image img { aspect-ratio: 16 / 9; } }
+
+/* Bandeau de Noël fixé au coin de la carte, indépendamment du cadre de l’image. */
+#tirage { position: relative; }
+.offer-card__ribbon-corner {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 3;
+  width: 230px;
+  height: 230px;
+  overflow: hidden;
+  border-top-left-radius: 12px;
+  pointer-events: none;
+}
+.offer-card__visual { position: relative; margin-bottom: 24px; overflow: hidden; border-radius: 8px; }
+.offer-card__visual .offer-image { margin-bottom: 0; }
+.offer-card__ribbon {
+  position: absolute;
+  top: 34px;
+  left: -68px;
+  width: 250px;
+  padding: 14px 0;
+  transform: rotate(-45deg);
+  background: var(--promo-red);
+  color: #fff;
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 599px) {
+  .offer-card__ribbon-corner { width: 205px; height: 205px; }
+  .offer-card__ribbon { top: 27px; left: -58px; width: 220px; padding-block: 11px; font-size: 12px; }
+}
 
 /* Phrase de conclusion : deux lignes maximum sur mobile */
 @media (max-width: 599px) {

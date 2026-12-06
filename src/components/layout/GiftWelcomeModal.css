@@ -1,0 +1,629 @@
+.gift-welcome {
+  --gift-ink: var(--ink, #153f4b);
+  --gift-paper: var(--paper, #f9f8f3);
+  --gift-wine: var(--promo-red, #a1263d);
+  --gift-gold: var(--gold, #a58a56);
+  --gift-copy: var(--muted, #646e68);
+
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.41fr) minmax(0, 0.59fr);
+  width: min(1040px, calc(100vw - 32px));
+  height: min(700px, calc(100dvh - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--gift-paper);
+  color: var(--gift-ink);
+  box-shadow: 0 26px 90px rgb(22 29 27 / 26%);
+  font-family: inherit;
+}
+
+.gift-welcome:not([open]) {
+  display: none;
+}
+
+.gift-welcome[open] {
+  animation: gift-welcome-enter 200ms ease-out both;
+}
+
+.gift-welcome::backdrop {
+  background: rgb(18 37 39 / 67%);
+  backdrop-filter: blur(3px);
+}
+
+.gift-welcome__ribbon {
+  position: absolute;
+  top: 28px;
+  left: -58px;
+  z-index: 4;
+  width: 220px;
+  padding: 11px 0;
+  transform: rotate(-45deg);
+  background: var(--gift-wine);
+  box-shadow: 0 3px 8px rgb(34 22 17 / 20%);
+  color: #fff;
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gift-welcome__visual {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #f7ecd5;
+}
+
+.gift-welcome__poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.gift-welcome__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gift-welcome__image-copy {
+  position: absolute;
+  top: 12%;
+  left: 8%;
+  z-index: 1;
+  display: grid;
+  width: 84%;
+  justify-items: center;
+  gap: 5px;
+  color: var(--gift-ink);
+  font-family: inherit;
+  text-align: center;
+}
+
+.gift-welcome__image-logo {
+  display: block;
+  width: min(280px, 82%);
+  aspect-ratio: 2170 / 725;
+  margin-bottom: 5px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.gift-welcome__image-title {
+  margin: 0;
+  color: var(--gift-ink);
+  font-family: Manrope, sans-serif;
+  font-size: clamp(28px, 3.2vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.gift-welcome__image-subtitle {
+  margin: 0;
+  color: var(--gift-wine);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.gift-welcome__image-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 9px;
+  margin: 9px 0 7px;
+  white-space: nowrap;
+}
+
+.gift-welcome__image-price strong {
+  color: var(--gift-wine);
+  font-family: Manrope, sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.gift-welcome__image-price span {
+  color: #626860;
+  font-size: 15px;
+}
+
+.gift-welcome__image-reservation {
+  width: 100%;
+  max-width: none;
+  justify-self: center;
+  margin: 6px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgb(165 138 86 / 45%);
+  color: var(--gift-wine);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gift-welcome__image-reservation span {
+  display: inline;
+}
+
+.gift-welcome__content {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding: 48px clamp(32px, 4vw, 56px) 36px;
+}
+
+.gift-welcome__content > * {
+  flex-shrink: 0;
+}
+
+.gift-welcome__close {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gift-welcome__close:focus-visible,
+.gift-welcome__cta:focus-visible,
+.gift-welcome__email:focus-visible {
+  outline: 3px solid rgb(178 139 67 / 55%);
+  outline-offset: 3px;
+}
+
+.gift-welcome__eyebrow {
+  margin: 0 48px 18px 0;
+  color: var(--gift-wine);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.gift-welcome__title {
+  max-width: 500px;
+  margin: 0 0 19px;
+  color: var(--gift-ink);
+  font-family: Manrope, sans-serif;
+  font-size: clamp(36px, 4vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.gift-welcome__description {
+  max-width: 510px;
+  margin: 0 0 18px;
+  color: var(--gift-copy);
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.65;
+}
+
+.gift-welcome__service-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 20px;
+  color: var(--gift-copy);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.gift-welcome__service-item,
+.gift-welcome__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gift-welcome__service-duration {
+  padding-right: 14px;
+  border-right: 1px solid #ded9ca;
+  white-space: nowrap;
+}
+
+.gift-welcome__service-duration > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: var(--gift-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.gift-welcome__service-format {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gift-welcome__platform {
+  gap: 4px;
+  color: var(--gift-ink);
+  white-space: nowrap;
+}
+
+.gift-welcome__platform .brand-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex: 0 0 1.2em;
+}
+
+.gift-welcome__offer {
+  display: flex;
+  min-height: 63px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-block: 1px solid #e3dccb;
+}
+
+.gift-welcome__price {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.gift-welcome__price strong {
+  color: var(--gift-wine);
+  font-family: Manrope, sans-serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.gift-welcome__price span {
+  color: #77776f;
+  font-size: 13px;
+}
+
+.gift-welcome__duration {
+  margin: 0;
+  color: var(--gift-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.gift-welcome__steps {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 24px;
+  padding: 0;
+  color: var(--gift-copy);
+  font-size: clamp(14px, 1vw, 15px);
+  line-height: 1.5;
+  list-style: none;
+  counter-reset: gift-step;
+}
+
+.gift-welcome__steps li {
+  position: relative;
+  min-height: 22px;
+  padding-left: 32px;
+  counter-increment: gift-step;
+}
+
+.gift-welcome__steps li::before {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid #d5bd85;
+  border-radius: 50%;
+  color: var(--gift-wine);
+  content: counter(gift-step);
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gift-welcome__actions {
+  display: grid;
+  gap: 10px;
+}
+
+.gift-welcome__cta {
+  display: flex;
+  min-height: 56px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 9px 18px;
+  border-radius: 5px;
+  background: var(--gift-wine);
+  color: #fffdf8;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+.gift-welcome__cta:hover {
+  background: #6f1729;
+}
+
+.gift-welcome__cta strong {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.gift-welcome__email-group {
+  display: grid;
+  gap: 12px;
+}
+
+.gift-welcome__email {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 2px solid var(--gift-wine);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gift-wine);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.gift-welcome__email:hover {
+  background: var(--gift-wine);
+  color: #fffdf8;
+}
+
+.gift-welcome__payment-note {
+  margin: 0;
+  color: var(--gift-copy);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+@media (min-width: 960px) {
+  .gift-welcome__payment-note {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+}
+
+@keyframes gift-welcome-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 759px) {
+  .gift-welcome {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0.34fr) minmax(0, 0.66fr);
+    width: calc(100vw - 20px);
+    height: min(820px, calc(100dvh - 20px));
+    border-radius: 11px;
+  }
+
+  .gift-welcome__poster img {
+    object-fit: cover;
+  }
+
+  .gift-welcome__image-copy {
+    top: 50%;
+    right: 7%;
+    left: auto;
+    width: 55%;
+    transform: translateY(-50%);
+    gap: 3px;
+  }
+
+  .gift-welcome__image-logo {
+    width: min(108px, 76%);
+    margin-bottom: 2px;
+  }
+
+  .gift-welcome__image-title {
+    font-size: clamp(18px, 5.2vw, 23px);
+    letter-spacing: -0.04em;
+  }
+
+  .gift-welcome__image-subtitle {
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+
+  .gift-welcome__image-price {
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    margin: 4px 0 5px;
+  }
+
+  .gift-welcome__image-price strong {
+    font-size: clamp(34px, 9.2vw, 40px);
+  }
+
+  .gift-welcome__image-price span {
+    color: #626860;
+    font-size: clamp(11px, 2.8vw, 13px);
+  }
+
+  .gift-welcome__image-reservation {
+    margin-top: 3px;
+    padding-top: 5px;
+    font-size: clamp(8px, 2.5vw, 11px);
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .gift-welcome__image-reservation span {
+    display: block;
+  }
+
+  .gift-welcome__content {
+    justify-content: flex-start;
+    padding: 25px 24px 19px;
+  }
+
+  .gift-welcome__close {
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+  }
+
+  .gift-welcome__eyebrow {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .gift-welcome__title {
+    margin-bottom: 13px;
+    font-size: clamp(30px, 6.2vw, 38px);
+  }
+
+  .gift-welcome__description {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .gift-welcome__offer {
+    min-height: 53px;
+    gap: 8px;
+  }
+
+  .gift-welcome__price {
+    gap: 8px;
+  }
+
+  .gift-welcome__price strong {
+    font-size: 28px;
+  }
+
+  .gift-welcome__price span,
+  .gift-welcome__duration {
+    font-size: 13px;
+  }
+
+  .gift-welcome__service-details {
+    gap: 8px 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+
+  .gift-welcome__steps {
+    gap: 6px;
+    margin: 14px 0 15px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .gift-welcome__cta {
+    min-height: 50px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 760px) and (max-height: 720px) {
+  .gift-welcome {
+    height: calc(100dvh - 24px);
+  }
+
+  .gift-welcome__content {
+    padding-block: 32px 24px;
+  }
+
+  .gift-welcome__eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .gift-welcome__title {
+    margin-bottom: 13px;
+    font-size: clamp(34px, 3.2vw, 42px);
+  }
+
+  .gift-welcome__description {
+    margin-bottom: 14px;
+  }
+
+  .gift-welcome__steps {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 759px) and (max-height: 700px) {
+  .gift-welcome {
+    grid-template-rows: minmax(0, 0.3fr) minmax(0, 0.7fr);
+  }
+
+  .gift-welcome__content {
+    padding-block: 17px 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .gift-welcome__content {
+    padding-inline: 18px;
+  }
+
+  .gift-welcome__title {
+    font-size: 30px;
+  }
+
+  .gift-welcome__duration {
+    max-width: 125px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-welcome[open] {
+    animation: none;
+  }
+
+  .gift-welcome__close,
+  .gift-welcome__cta {
+    transition: none;
+  }
+}

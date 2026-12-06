@@ -1,13 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
+import GiftWelcomeModal from './GiftWelcomeModal';
 import { getPageSeo, getStructuredData } from '../../config/seo';
 
 const legacySections = { home: 'accueil', about: 'a-propos', price: 'accompagnements', reviews: 'temoignages', faq: 'questions', 'faq-to-book': 'accompagnements', 'free-draw': 'tirages-gratuits' };
 
 export default function Layout() {
  const { pathname, hash } = useLocation();
+ const [giftOfferOpen,setGiftOfferOpen] = useState(true);
+ const [giftOfferRecording,setGiftOfferRecording] = useState(false);
+ const openGiftOffer = (recording = false) => {
+   setGiftOfferRecording(Boolean(recording));
+   setGiftOfferOpen(true);
+ };
  useEffect(() => {
    const seo = getPageSeo(pathname);
    document.title = seo.title;
@@ -34,5 +41,5 @@ export default function Layout() {
    window.addEventListener('hashchange', scroll);
    return () => { cancelAnimationFrame(frame); window.removeEventListener('hashchange', scroll); };
  }, [pathname, hash]);
- return <><a className="skip-link" href="#contenu">Aller au contenu</a><Header /><main id="contenu" tabIndex={-1} className={getPageSeo(pathname).path === '/' ? undefined : 'legal-content'}><Outlet /></main><Footer /></>;
+ return <><a className="skip-link" href="#contenu">Aller au contenu</a><Header /><main id="contenu" tabIndex={-1} className={getPageSeo(pathname).path === '/' ? undefined : 'legal-content'}><Outlet context={{ openGiftOffer }} /></main><Footer /><GiftWelcomeModal isOpen={giftOfferOpen} recording={giftOfferRecording} onClose={() => setGiftOfferOpen(false)} /></>;
 }
