@@ -34,7 +34,7 @@ const OfferPrice = ({ recording, promotionActive, remainingMs, variant = 'card' 
      <span className="offer-price__amounts" aria-live="polite">
        {promotionActive ? <><del>{regularPrice} €</del><strong>{promotionPrice} €</strong></> : <strong>{regularPrice} €</strong>}
      </span>
-     {promotionActive && <span className="offer-price__promo" aria-label="Promo de Noël valable jusqu’au 15 janvier 2027 inclus">Promo de Noël{remainingMs !== null && <time dateTime={CHRISTMAS_PROMO_END_ISO} aria-hidden="true"> ({formatChristmasCountdown(remainingMs)})</time>}</span>}
+     {promotionActive && <span className="offer-price__promo" aria-label="Promo de Noël valable jusqu’au 1er janvier 2027 à 00 h 01">Promo de Noël{remainingMs !== null && <time dateTime={CHRISTMAS_PROMO_END_ISO} aria-hidden="true"> ({formatChristmasCountdown(remainingMs)})</time>}</span>}
      {recording && variant !== 'booking' && <small className="offer-price__recording">Avec enregistrement vidéo MP4</small>}
    </p>
  </div>;

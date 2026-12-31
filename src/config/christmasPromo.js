@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-// The promotion includes all of 15 January in Paris.
-export const CHRISTMAS_PROMO_END_ISO = '2027-01-16T00:00:00+01:00';
+// The promotion includes 1 January at 00:01 in Paris.
+export const CHRISTMAS_PROMO_END_ISO = '2027-01-01T00:01:00+01:00';
 export const CHRISTMAS_PROMO_END = Date.parse(CHRISTMAS_PROMO_END_ISO);
 
 export function useChristmasPromo() {
