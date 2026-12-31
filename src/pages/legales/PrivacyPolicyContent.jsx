@@ -58,7 +58,7 @@ const PrivacyPolicyContent = () => {
             </p>
           </div>
 
-          <div className="p-8 border rounded-2xl bg-white/5 border-white/10"><h2 className="text-2xl mb-4">2. Informations et services utilisés</h2><p>Lors de vos échanges par téléphone ou email, vous communiquez les coordonnées et informations nécessaires à votre demande et à l’organisation de votre accompagnement.</p><p>Ce site ne recueille pas directement de données au moyen d’un formulaire et ne contient ni calendrier intégré ni module de paiement. Pour réserver les accompagnements professionnels, un lien ouvre un formulaire hébergé par Tally. Les informations saisies dans ce formulaire sont recueillies pour traiter votre demande. Pour en savoir plus sur le service Tally, consultez sa <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>. Les séances se déroulent sur Zoom ou WhatsApp selon l’offre choisie.</p><p>Le chargement des polices Google Fonts et du visuel hébergé sur le site du programme INSIDE implique des requêtes vers ces services, qui reçoivent notamment votre adresse IP et des informations techniques de connexion. Les vidéos YouTube ne sont pas intégrées : le bouton ouvre la chaîne sur YouTube.</p></div>
+          <div className="p-8 border rounded-2xl bg-white/5 border-white/10"><h2 className="text-2xl mb-4">2. Informations et services utilisés</h2><p>Lors de vos échanges par téléphone ou email, vous communiquez les coordonnées et informations nécessaires à votre demande et à l’organisation de votre accompagnement.</p><p>Ce site ne recueille pas directement de données au moyen d’un formulaire et ne contient ni calendrier intégré ni module de paiement. Pour réserver les accompagnements professionnels, un lien ouvre un formulaire hébergé par Tally. Les informations saisies dans ce formulaire sont recueillies pour traiter votre demande. Pour en savoir plus sur le service Tally, consultez sa <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>. Les séances se déroulent sur Zoom ou WhatsApp selon l’offre choisie.</p><p>Le chargement des polices Google Fonts et du visuel hébergé sur le site du programme INSIDE implique des requêtes vers ces services, qui reçoivent notamment votre adresse IP et des informations techniques de connexion. La vidéo de présentation est intégrée via YouTube. Le lecteur peut transmettre des données techniques à YouTube. Le bouton de la section des tirages ouvre la chaîne sur YouTube.</p></div>
 
 {/* Utilisation des données */}
           <div className="p-8 border rounded-2xl bg-white/5 backdrop-blur-sm border-white/10">
@@ -180,7 +180,7 @@ const PrivacyPolicyContent = () => {
             <h2 className="text-2xl font-semibold text-white mb-4">
               7. Cookies et technologies similaires
             </h2>
-            <p className="text-white">Cette version du site ne dépose pas de cookies de mesure d’audience et ne charge pas de lecteur YouTube intégré. Les sites externes accessibles par des liens appliquent leurs propres politiques.</p>
+            <p className="text-white">Cette version du site ne dépose pas de cookies de mesure d’audience. Le lecteur YouTube intégré à la présentation peut transmettre des données techniques à YouTube. Les sites externes accessibles par des liens appliquent leurs propres politiques.</p>
           </div>
 
           {/* Contact */}

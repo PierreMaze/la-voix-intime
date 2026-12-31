@@ -3,10 +3,10 @@ import { TbClock } from 'react-icons/tb';
 import { WhatsappIcon, ZoomIcon } from '../icons/BrandIcons';
 import './GiftWelcomeModal.css';
 
-export default function GiftWelcomeModal({ isOpen, recording = false, onClose }) {
+export default function GiftWelcomeModal({ isOpen, promotionActive = false, recording = false, onClose }) {
   const dialogRef = useRef(null);
-  const promoPrice = recording ? 61 : 55;
   const regularPrice = recording ? 65 : 59;
+  const displayedPrice = promotionActive ? (recording ? 61 : 55) : regularPrice;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -35,7 +35,7 @@ export default function GiftWelcomeModal({ isOpen, recording = false, onClose })
         if (event.target === event.currentTarget) closeModal();
       }}
     >
-      <span className="gift-welcome__ribbon">OFFRE DE NOËL</span>
+      {promotionActive && <span className="gift-welcome__ribbon">OFFRE DE NOËL</span>}
 
       <button
         className="dialog-close gift-welcome__close"
@@ -65,8 +65,8 @@ export default function GiftWelcomeModal({ isOpen, recording = false, onClose })
           <h2 className="gift-welcome__image-title">Bon cadeau</h2>
           <p className="gift-welcome__image-subtitle">{recording ? 'Tirage individuel + MP4' : 'Tirage individuel'}</p>
           <p className="gift-welcome__image-price">
-            <strong>{promoPrice} €</strong>
-            <span>au lieu de <s>{regularPrice} €</s></span>
+            <strong>{displayedPrice} €</strong>
+            {promotionActive && <span>au lieu de <s>{regularPrice} €</s></span>}
           </p>
           <p className="gift-welcome__image-reservation">
             <span>Réservez dès maintenant </span>
@@ -76,7 +76,7 @@ export default function GiftWelcomeModal({ isOpen, recording = false, onClose })
       </div>
 
       <section className="gift-welcome__content">
-        <p className="gift-welcome__eyebrow">Offre spéciale Noël · 2026</p>
+        <p className="gift-welcome__eyebrow">{promotionActive ? 'Offre spéciale Noël · 2027' : 'Bon cadeau'}</p>
         <h1 className="gift-welcome__title" id="gift-welcome-title">
           Offrez de la clarté plutôt qu’un objet.
         </h1>
@@ -104,8 +104,8 @@ export default function GiftWelcomeModal({ isOpen, recording = false, onClose })
 
         <div className="gift-welcome__offer" aria-label="Tarif et durée">
           <p className="gift-welcome__price">
-            <strong>{promoPrice} €</strong>
-            <span>au lieu de <s>{regularPrice} €</s></span>
+            <strong>{displayedPrice} €</strong>
+            {promotionActive && <span>au lieu de <s>{regularPrice} €</s></span>}
           </p>
           <p className="gift-welcome__duration">{recording ? 'Avec enregistrement MP4' : 'Un tirage individuel'}</p>
         </div>
